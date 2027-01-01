@@ -1,7 +1,7 @@
 package client
 
 import (
-	lib "github.com/nano-container-linux/libdnsd"
+	lib "github.com/go-net-dns/libdnsd"
 )
 
 func submitDynamicOverGRPC(target string, req lib.DynamicSubmitRequest) (*lib.DynamicSubmitResponse, error) {
