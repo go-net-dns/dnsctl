@@ -3,7 +3,7 @@ package client
 import (
 	"testing"
 
-	"github.com/nano-container-linux/libdnsd"
+	"github.com/go-net-dns/libdnsd"
 )
 
 func TestACMEChallengeFQDN(t *testing.T) {

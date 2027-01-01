@@ -1,6 +1,6 @@
 name: Release
 
-# Builds the same six targets as ci.yml, on the same runners, and attaches
+# Builds the same five targets as ci.yml, on the same runners, and attaches
 # them to a GitHub release.
 #
 # This lane previously carried its own, divergent copy of the build and never
@@ -39,11 +39,11 @@ jobs:
             goarch: arm64
             runner: ubuntu-24.04-arm
             ext: ""
-          # darwin/amd64 omitted: the macos-13 hosted runner is not available
-          # for this org (same reason as ci.yml).
+          # Cross-compiled: GitHub retired the macos-14 image, and dnsctl has no
+          # cgo dependency on darwin, so no macOS runner is needed (as in ci.yml).
           - goos: darwin
             goarch: arm64
-            runner: macos-14
+            runner: ubuntu-latest
             ext: ""
           - goos: windows
             goarch: amd64
@@ -63,6 +63,9 @@ jobs:
           cache: true
       - name: Build binary
         shell: bash
+        env:
+          GOOS: ${{ matrix.goos }}
+          GOARCH: ${{ matrix.goarch }}
         run: |
           set -euo pipefail
           mkdir -p dist

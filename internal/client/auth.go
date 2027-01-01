@@ -1,7 +1,7 @@
 package client
 
 import (
-	"github.com/nano-container-linux/libdnsd"
+	"github.com/go-net-dns/libdnsd"
 )
 
 // Use libdnsd.NormalizeName and libdnsd.AcmeChallengeFQDN
