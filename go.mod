@@ -4,7 +4,7 @@ go 1.27.3
 
 require (
 	github.com/go-net-dns/libdnsd v0.0.0-20270101012741-2cf2c0fcad33
-	github.com/hashicorp/hcl/v2 v2.25.0
+	github.com/hashicorp/hcl/v2 v2.26.0
 	github.com/spf13/cobra v1.10.2
 )
 
