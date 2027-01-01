@@ -7,8 +7,8 @@ github.com/apparentlymart/go-textseg/v17 v17.0.1/go.mod h1:fa8X4jgGeevslICIY6Lcd
 github.com/cpuguy83/go-md2man/v2 v2.0.6/go.mod h1:oOW0eioCTA6cOiMLiUPZOpcVxMig6NIQQ7OS05n1F4g=
 github.com/davecgh/go-spew v1.1.1 h1:vj9j/u1bqnvCEfJOwUhtlOARqs3+rkHYY13jYWTU97c=
 github.com/davecgh/go-spew v1.1.1/go.mod h1:J7Y8YcW2NihsgmVo/mv3lAwl/skON4iLHjSsI+c5H38=
-github.com/go-net-dns/libdnsd v0.0.0-20270101012741-2cf2c0fcad33 h1:XQqnEKH8RBTN9pHDTzzeytUvWaokZnUiU1NRie5qGHs=
-github.com/go-net-dns/libdnsd v0.0.0-20270101012741-2cf2c0fcad33/go.mod h1:an38nQzRgnN81mTMmLUeLeoMG/F2deTggwNNh7J839A=
+github.com/go-net-dns/libdnsd v0.0.0-20270101054648-301e5ccbfa54 h1:y8bg1BkdogDPoDtOyEKXGbG3djGMVWASYXphaEtu6Do=
+github.com/go-net-dns/libdnsd v0.0.0-20270101054648-301e5ccbfa54/go.mod h1:an38nQzRgnN81mTMmLUeLeoMG/F2deTggwNNh7J839A=
 github.com/go-test/deep v1.0.3 h1:ZrJSEWsXzPOxaZnFteGEfooLba+ju3FYIbOrS+rQd68=
 github.com/go-test/deep v1.0.3/go.mod h1:wGDj63lr65AM2AQyKZd/NYHGb0R+1RLqB8NKt3aSFNA=
 github.com/golang/protobuf v1.5.4 h1:i7eJL8qZTpSEXOPTxNKhASYpMn+8e5Q6AdndVa1dWek=
