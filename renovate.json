@@ -1,27 +1,13 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["config:recommended"],
-  "timezone": "Europe/Paris",
-  "schedule": ["every monday"],
-  "labels": ["dependencies"],
-  "commitMessagePrefix": "chore(deps):",
-
-  "gomod": {
-    "enabled": true
-  },
-
-  "github-actions": {
-    "enabled": true
-  },
+  "extends": ["github>go-net-dns/.github"],
 
   "customManagers": [
     {
       "customType": "regex",
       "description": "Update go.dev version in pkgx.yaml",
       "fileMatch": ["^pkgx\\.yaml$"],
-      "matchStrings": [
-        "go\\.dev:\\s*(?<currentValue>[\\d.]+)"
-      ],
+      "matchStrings": ["go\\.dev:\\s*(?<currentValue>[\\d.]+)"],
       "depNameTemplate": "go",
       "datasourceTemplate": "golang-version",
       "versioningTemplate": "semver-coerced"
@@ -30,9 +16,7 @@
       "customType": "regex",
       "description": "Update taskfile.dev version in pkgx.yaml",
       "fileMatch": ["^pkgx\\.yaml$"],
-      "matchStrings": [
-        "taskfile\\.dev:\\s*(?<currentValue>[\\d.]+)"
-      ],
+      "matchStrings": ["taskfile\\.dev:\\s*(?<currentValue>[\\d.]+)"],
       "depNameTemplate": "go-task/task",
       "datasourceTemplate": "github-releases",
       "extractVersionTemplate": "^v?(?<version>.+)$",
@@ -42,12 +26,11 @@
 
   "packageRules": [
     {
-      "matchManagers": [
-        "gomod",
-        "github-actions",
-        "custom.regex"
-      ],
-      "groupName": "go-and-actions"
+      "description": "The shared preset keeps the Go toolchain out of groups and automerge for go.mod and workflows; do the same for pkgx.yaml.",
+      "matchManagers": ["custom.regex"],
+      "matchDepNames": ["go"],
+      "automerge": false,
+      "groupName": null
     }
   ]
 }
