@@ -37,10 +37,11 @@ jobs:
             goarch: arm64
             runner: ubuntu-24.04-arm
             ext: ""
-          # darwin/amd64 removed: macOS hosted runner macos-13 not available for this org
+          # Cross-compiled: no macOS hosted runner is available for this org,
+          # and dnsctl has no cgo dependency on darwin.
           - goos: darwin
             goarch: arm64
-            runner: macos-14
+            runner: ubuntu-latest
             ext: ""
           - goos: windows
             goarch: amd64
@@ -60,6 +61,9 @@ jobs:
           cache: true
       - name: Build binary
         shell: bash
+        env:
+          GOOS: ${{ matrix.goos }}
+          GOARCH: ${{ matrix.goarch }}
         run: |
           set -euo pipefail
           mkdir -p dist
