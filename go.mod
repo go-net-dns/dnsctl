@@ -3,9 +3,11 @@ module dnsctl
 go 1.27.5
 
 require (
-	github.com/go-net-dns/libdnsd v0.0.0-20270101012741-2cf2c0fcad33
+	github.com/go-net-dns/libdnsd v0.0.0-20270101054648-301e5ccbfa54
 	github.com/hashicorp/hcl/v2 v2.26.0
 	github.com/spf13/cobra v1.10.2
+	golang.org/x/crypto v0.62.0
+	google.golang.org/grpc v1.86.0
 )
 
 require (
@@ -17,7 +19,6 @@ require (
 	github.com/mitchellh/go-wordwrap v1.0.1 // indirect
 	github.com/spf13/pflag v1.0.9 // indirect
 	github.com/zclconf/go-cty v1.19.0 // indirect
-	golang.org/x/crypto v0.62.0 // indirect
 	golang.org/x/mod v0.43.0 // indirect
 	golang.org/x/net v0.65.0 // indirect
 	golang.org/x/sync v0.25.0 // indirect
@@ -25,6 +26,5 @@ require (
 	golang.org/x/text v0.45.0 // indirect
 	golang.org/x/tools v0.53.0 // indirect
 	google.golang.org/genproto/googleapis/rpc v0.0.0-20260921155816-b14227669459 // indirect
-	google.golang.org/grpc v1.86.0 // indirect
 	google.golang.org/protobuf v1.36.12 // indirect
 )
