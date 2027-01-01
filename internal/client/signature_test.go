@@ -39,8 +39,16 @@ func verify(signed, publicKey, signature string) error {
 	return pub.Verify([]byte(signed), &sig)
 }
 
+// What checkCommands sends, and startServer expects.
+const (
+	sentPayload = "zone \"example.com\" {}\n"
+	sentFQDN    = "www.example.com"
+	sentToken   = "a-token"
+)
+
 // startServer runs a gRPC server that answers dnsd's four calls, and refuses the
-// ones whose signature does not verify.
+// ones whose content is not what checkCommands sends or whose signature does not
+// verify.
 func startServer(t *testing.T) string {
 	t.Helper()
 	answer := func(_ any, stream grpc.ServerStream) error {
@@ -53,12 +61,18 @@ func startServer(t *testing.T) string {
 			if err := stream.RecvMsg(&req); err != nil {
 				return err
 			}
+			if req.PayloadHCL != sentPayload {
+				return status.Errorf(codes.InvalidArgument, "payload %q", req.PayloadHCL)
+			}
 			signed, publicKey, signature = req.PayloadHCL, req.PublicKey, req.Signature
 			resp = &libdnsd.DynamicSubmitResponse{ID: "submitted"}
 		case "/dnsd.ACMETokens/Create":
 			var req libdnsd.AcmeTokenCreateRequest
 			if err := stream.RecvMsg(&req); err != nil {
 				return err
+			}
+			if req.FQDN != sentFQDN {
+				return status.Errorf(codes.InvalidArgument, "name %q", req.FQDN)
 			}
 			signed = "acme-token-create:" + libdnsd.AcmeChallengeFQDN(req.FQDN)
 			publicKey, signature = req.PublicKey, req.Signature
@@ -67,6 +81,9 @@ func startServer(t *testing.T) string {
 			var req libdnsd.AcmeTokenRevokeRequest
 			if err := stream.RecvMsg(&req); err != nil {
 				return err
+			}
+			if req.Token != sentToken {
+				return status.Errorf(codes.InvalidArgument, "token %q", req.Token)
 			}
 			signed = "acme-token-revoke:" + req.Token
 			publicKey, signature = req.PublicKey, req.Signature
@@ -170,13 +187,13 @@ func TestCommandsSendSignaturesTheServerAccepts(t *testing.T) {
 
 func checkCommands(t *testing.T, target, keyPath string, useAgent bool) {
 	t.Helper()
-	submitted, err := SubmitDynamicPayload(target, "zone \"example.com\" {}\n", keyPath, useAgent)
+	submitted, err := SubmitDynamicPayload(target, sentPayload, keyPath, useAgent)
 	if err != nil {
 		t.Errorf("submit: %v", err)
 	} else if submitted.ID != "submitted" {
 		t.Errorf("submit: unexpected answer %+v", submitted)
 	}
-	created, err := CreateACMEToken(target, "www.example.com", keyPath, useAgent)
+	created, err := CreateACMEToken(target, sentFQDN, keyPath, useAgent)
 	if err != nil {
 		t.Errorf("create: %v", err)
 	} else if created.Token != "created" {
@@ -188,7 +205,7 @@ func checkCommands(t *testing.T, target, keyPath string, useAgent bool) {
 	} else if len(listed.Tokens) != 1 || listed.Tokens[0].Token != "listed" {
 		t.Errorf("list: unexpected answer %+v", listed)
 	}
-	revoked, err := RevokeACMEToken(target, "a-token", keyPath, useAgent)
+	revoked, err := RevokeACMEToken(target, sentToken, keyPath, useAgent)
 	if err != nil {
 		t.Errorf("revoke: %v", err)
 	} else if !revoked.Revoked {
