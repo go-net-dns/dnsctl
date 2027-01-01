@@ -37,8 +37,8 @@ jobs:
             goarch: arm64
             runner: ubuntu-24.04-arm
             ext: ""
-          # Cross-compiled: no macOS hosted runner is available for this org,
-          # and dnsctl has no cgo dependency on darwin.
+          # Cross-compiled: GitHub retired the macos-14 image, and dnsctl has no
+          # cgo dependency on darwin, so no macOS runner is needed.
           - goos: darwin
             goarch: arm64
             runner: ubuntu-latest
