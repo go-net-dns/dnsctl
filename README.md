@@ -50,5 +50,10 @@ You can also override via env vars:
 ./dnsctl dyndns submit --file ./update.hcl
 ./dnsctl acme token create --fqdn example.com.
 ./dnsctl acme token list
-./dnsctl acme token revoke --token <token>
+./dnsctl acme token revoke --token-file ./token
 ```
+
+The file holds the token and nothing else. `--token-file -` reads the token from
+standard input. `--token <token>` also works, but other users of the machine can
+see the token in the process list while the command runs, and the shell may keep
+it in its history.

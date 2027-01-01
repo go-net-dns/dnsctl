@@ -36,11 +36,18 @@ func init() {
 	}
 	createCmd.Flags().StringVar(&createFQDN, "fqdn", "", "Domain (or wildcard, e.g. *.example.com.) to create a token for")
 
-	var revokeToken string
+	var revokeToken, revokeTokenFile string
 	revokeCmd := &cobra.Command{
 		Use:   "revoke",
 		Short: "Revoke a per-record ACME bearer token",
 		RunE: func(cmd *cobra.Command, args []string) error {
+			if revokeTokenFile != "" {
+				token, err := readTokenFile(revokeTokenFile, cmd.InOrStdin())
+				if err != nil {
+					return err
+				}
+				revokeToken = token
+			}
 			if strings.TrimSpace(revokeToken) == "" {
 				return fmt.Errorf("--token is required")
 			}
@@ -59,7 +66,9 @@ func init() {
 			return nil
 		},
 	}
-	revokeCmd.Flags().StringVar(&revokeToken, "token", "", "Token to revoke")
+	revokeCmd.Flags().StringVar(&revokeToken, "token", "", "Token to revoke (other users of this machine can see it in the process list: prefer --token-file)")
+	revokeCmd.Flags().StringVar(&revokeTokenFile, "token-file", "", "File that holds the token to revoke, or - for standard input")
+	revokeCmd.MarkFlagsMutuallyExclusive("token", "token-file")
 
 	listCmd := &cobra.Command{
 		Use:   "list",
