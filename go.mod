@@ -3,10 +3,10 @@ module dnsctl
 go 1.27.5
 
 require (
-	github.com/go-net-dns/libdnsd v0.0.0-20270101054648-301e5ccbfa54
+	github.com/go-net-dns/libdnsd v0.0.0-20270101093210-2ac4e60071c3
 	github.com/hashicorp/hcl/v2 v2.26.0
 	github.com/spf13/cobra v1.10.2
-	github.com/spf13/pflag v1.0.9
+	github.com/spf13/pflag v1.1.0
 	golang.org/x/crypto v0.62.0
 	google.golang.org/grpc v1.86.0
 )
